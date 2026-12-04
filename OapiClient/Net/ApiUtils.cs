@@ -202,7 +202,7 @@ public static partial class LarkApiUtils
     /// <param name="response">The response to convert.</param>
     /// <param name="error">The error data result.</param>
     /// <returns>true if error; otherwise, false.</returns>
-    public static bool GetResultIfError<T>(this LarkResponseBody? response, out DataResult<T>? error)
+    public static bool GetResultIfError(this LarkResponseBody? response, out DataResult<JsonObjectNode>? error)
     {
         if (response is null)
         {
@@ -213,7 +213,7 @@ public static partial class LarkApiUtils
             };
             return true;
         }
-        
+
         if (response.Data is null || response.IsError)
         {
             error = new()
@@ -223,7 +223,7 @@ public static partial class LarkApiUtils
             };
             return true;
         }
-        
+
         error = null;
         return false;
     }
@@ -233,8 +233,8 @@ public static partial class LarkApiUtils
     /// </summary>
     /// <param name="response">The response to convert.</param>
     /// <returns>The data result.</returns>
-    public static DataResult<T>? GetResultIfError<T>(this LarkResponseBody? response)
-        => GetResultIfError<T>(response, out var error) ? error : null;
+    public static DataResult<JsonObjectNode>? GetResultIfError(this LarkResponseBody? response)
+        => GetResultIfError(response, out var error) ? error : null;
 
     /// <summary>
     /// Converts the response to a data result if there is an error.
@@ -242,7 +242,47 @@ public static partial class LarkApiUtils
     /// <param name="response">The response to convert.</param>
     /// <param name="error">The error data result.</param>
     /// <returns>true if error; otherwise, false.</returns>
-    public static bool GetResultIfError<T>(this LarkResponsePagingBody? response, out CollectionResult<T>? error)
+    public static bool GetResultIfError<T>(this LarkResponseBody<T>? response, out DataResult<T>? error)
+    {
+        if (response is null)
+        {
+            error = new()
+            {
+                ErrorCode = "no_response",
+                Message = "No response.",
+            };
+            return true;
+        }
+        
+        if (response.Data is null || response.IsError)
+        {
+            error = new()
+            {
+                ErrorCode = response.IsError ? $"lark_error_{response.Code}" : "no_response_data",
+                Message = response.Message ?? (response.Code > 0 ? $"Error code {response.Code}." : "No response data."),
+            };
+            return true;
+        }
+        
+        error = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Converts the response to a data result if there is an error.
+    /// </summary>
+    /// <param name="response">The response to convert.</param>
+    /// <returns>The data result.</returns>
+    public static DataResult<T>? GetResultIfError<T>(this LarkResponseBody<T>? response)
+        => GetResultIfError(response, out var error) ? error : null;
+
+    /// <summary>
+    /// Converts the response to a data result if there is an error.
+    /// </summary>
+    /// <param name="response">The response to convert.</param>
+    /// <param name="error">The error data result.</param>
+    /// <returns>true if error; otherwise, false.</returns>
+    public static bool GetResultIfError(this LarkResponsePagingBody? response, out CollectionResult<JsonObjectNode>? error)
     {
         if (response is null)
         {
@@ -273,7 +313,47 @@ public static partial class LarkApiUtils
     /// </summary>
     /// <param name="response">The response to convert.</param>
     /// <returns>The data result.</returns>
-    public static CollectionResult<T>? GetResultIfError<T>(this LarkResponsePagingBody? response)
+    public static CollectionResult<JsonObjectNode>? GetResultIfError(this LarkResponsePagingBody? response)
+        => GetResultIfError(response, out var error) ? error : null;
+
+    /// <summary>
+    /// Converts the response to a data result if there is an error.
+    /// </summary>
+    /// <param name="response">The response to convert.</param>
+    /// <param name="error">The error data result.</param>
+    /// <returns>true if error; otherwise, false.</returns>
+    public static bool GetResultIfError<T>(this LarkResponsePagingBody<T>? response, out CollectionResult<T>? error)
+    {
+        if (response is null)
+        {
+            error = new()
+            {
+                ErrorCode = "no_response",
+                Message = "No response.",
+            };
+            return true;
+        }
+
+        if (response.Data is null || response.IsError)
+        {
+            error = new()
+            {
+                ErrorCode = response.IsError ? $"lark_error_{response.Code}" : "no_response_data",
+                Message = response.Message ?? (response.Code > 0 ? $"Error code {response.Code}." : "No response data."),
+            };
+            return true;
+        }
+
+        error = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Converts the response to a data result if there is an error.
+    /// </summary>
+    /// <param name="response">The response to convert.</param>
+    /// <returns>The data result.</returns>
+    public static CollectionResult<T>? GetResultIfError<T>(this LarkResponsePagingBody<T>? response)
         => GetResultIfError<T>(response, out var error) ? error : null;
 
     /// <summary>

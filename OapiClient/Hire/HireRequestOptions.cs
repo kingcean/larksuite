@@ -137,6 +137,67 @@ public class LarkHireApplicationSearchOptions : BaseQueryRequestInfo
     }
 }
 
+public class LarkHireJobSearchOptions : LarkUserIdTypeRequestOptions
+{
+    public DateTime? StartDate { get; set; }
+
+    public DateTime? EndDate { get; set; }
+
+    public string? LevelIdType { get; set; }
+
+    public string? FamilyIdType { get; set; }
+
+    public List<string>? Recruiters { get; set; }
+
+    public List<string>? HiringManager { get; set; }
+
+    public List<string>? Assistant { get; set; }
+
+    public string? Department { get; set; }
+
+    public bool WithSubDepartment { get; set; }
+
+    protected override void OnQueryDataFill(QueryData q)
+    {
+        if (StartDate.HasValue) q.Add("update_start_time", WebFormat.ParseDate(StartDate));
+        if (EndDate.HasValue) q.Add("update_end_time", WebFormat.ParseDate(EndDate));
+        q.SetIfNotEmpty("job_level_id_type", LevelIdType);
+        q.SetIfNotEmpty("job_family_id_type", FamilyIdType);
+        var col = Recruiters;
+        if (col is not null && col.Count > 0)
+        {
+            foreach (var r in col)
+            {
+                if (string.IsNullOrWhiteSpace(r)) continue;
+                q.Add("recruiter_id_list", r);
+            }
+        }
+
+        col = HiringManager;
+        if (col is not null && col.Count > 0)
+        {
+            foreach (var r in col)
+            {
+                if (string.IsNullOrWhiteSpace(r)) continue;
+                q.Add("hiring_manager_id_list", r);
+            }
+        }
+
+        col = Assistant;
+        if (col is not null && col.Count > 0)
+        {
+            foreach (var r in col)
+            {
+                if (string.IsNullOrWhiteSpace(r)) continue;
+                q.Add("assistant_id_list", r);
+            }
+        }
+
+        q.SetIfNotEmpty("department_id", Department);
+        if (WithSubDepartment) q.Add("with_sub_department", true);
+    }
+}
+
 public class LarkHireBasicResourceOptions : LarkUserIdTypeRequestOptions
 {
     public string JobLevel { get; set; }

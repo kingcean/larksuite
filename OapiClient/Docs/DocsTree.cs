@@ -532,7 +532,7 @@ public class LarkDocsNodeTree
     [Description("The child nodes.")]
     public List<LarkDocsNodeTree>? Children { get; set; }
 
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonPropertyName("hasMoreChildren")]
     [Description("Indicates whether there are more child nodes.")]
     public bool HasMoreChildren { get; set; }

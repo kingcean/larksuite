@@ -490,8 +490,30 @@ public partial class LarkApi
         return new(resp);
     }
 
+    public Task<LarkResponsePagingBody> GetMessageGroupUsersAsync(string id, LarkPageTokenInfo page, CancellationToken cancellationToken = default)
+        => GetMessageGroupUsersAsync(new LarkMessageGroupMemberListRequest
+        {
+            Id = id,
+        }, page, cancellationToken);
+
+    public async Task<LarkResponsePagingBody> GetMessageGroupUsersAsync(string id, CancellationToken cancellationToken = default)
+    {
+        var paging = new LarkPageTokenInfo(50);
+        var resp = await GetMessageGroupUsersAsync(id, paging, cancellationToken);
+        await LarkApiUtils.LoadAllPagesAsync(resp, paging.Size, GetMessageGroupUsersAsync, cancellationToken).Take(500).CountAsync(cancellationToken);
+        return resp;
+    }
+
     public Task<LarkResponsePagingBody> GetMessageGroupUsersAsync(LarkMessageGroupMemberListRequest? options, LarkPageTokenInfo page, CancellationToken cancellationToken = default)
         => GetItemsAsync(LarkUrls.ToUrl(LarkUrls.MessageGroupMembers, options.Id), options, page, cancellationToken);
+
+    public async Task<LarkResponsePagingBody> GetMessageGroupUsersAsync(LarkMessageGroupMemberListRequest? options, bool loadAll, CancellationToken cancellationToken = default)
+    {
+        var paging = new LarkPageTokenInfo(50);
+        var resp = await GetMessageGroupUsersAsync(options, paging, cancellationToken);
+        if (loadAll) await LarkApiUtils.LoadAllPagesAsync(resp, paging.Size, GetMessageGroupUsersAsync, cancellationToken).CountAsync(cancellationToken);
+        return resp;
+    }
 
     public Task<IReadOnlyList<JsonObjectNode>> GetMessageGroupUsersAsync(LarkResponsePagingBody resp, int? pageSize, CancellationToken cancellationToken = default)
         => GetItemsAsync(LarkUrls.ToUrl(LarkUrls.MessageGroupMembers, (resp.Query as LarkMessageGroupMemberListRequest).Id), resp, pageSize, cancellationToken);

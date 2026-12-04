@@ -217,6 +217,16 @@ public partial class LarkApi
         => GetItemsAsync(LarkUrls.Applications, response, pageSize, cancellationToken);
 
     /// <summary>
+    /// Gets recruitment jobs.
+    /// </summary>
+    /// <param name="options">The job search options.</param>
+    /// <param name="paging">The page size and page token.</param>
+    /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
+    /// <returns>The job collection.</returns>
+    public Task<LarkResponsePagingBody> ListHireJobsAsync(LarkHireJobSearchOptions options, LarkPageTokenInfo paging, CancellationToken cancellationToken = default)
+        => GetItemsAsync(LarkUrls.HireJobs, options, paging, cancellationToken);
+
+    /// <summary>
     /// Gets the job associated with a job application.
     /// </summary>
     /// <param name="application">The job application containing the job identifier.</param>
