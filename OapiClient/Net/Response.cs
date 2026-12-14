@@ -185,7 +185,7 @@ public class LarkResponseBody<T> : LarkResponseBody
         if (raw is null) return;
         var data = raw.TryGetObjectValue("data");
         if (data is null) return;
-        Data = data.DeserializeValue<T>(key);
+        Data = data.ContainsKey(key) ? data.DeserializeValue<T>(key) : default;
     }
 
     /// <summary>

@@ -880,12 +880,12 @@ public partial class LarkApi
     }
 
     /// <summary>
-    /// Gets the text content of an onine file in wiki.
+    /// Gets the text content of an online file in wiki.
     /// </summary>
     /// <param name="token">The node token of the file.</param>
     /// <param name="cancellationToken">A cancellation token to observe while waiting for the task to complete.</param>
     /// <returns>The file text and doc node information.</returns>
-    [Description("Get the text content of an onine file in wiki.")]
+    [Description("Get the text content of an online file in wiki.")]
     public async Task<LarkResponseBody<LarkDocsFileTextResponse>> ReadDocsTextFileAsync([Description("The node token (not the doc token nor file token) of the file.")] string token, CancellationToken cancellationToken = default)
     {
         var node = await GetWikiNodeAsync(token, cancellationToken);
